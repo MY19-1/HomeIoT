@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeIoT - 家庭物联网监测平台</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body class="home-page">
+
+<header class="header">
+    <div class="brand-block">
+        <img src="/favicon.png" alt="HomeIoT Logo">
+        <div class="brand-text">
+            <h1>HomeIoT</h1>
+            <p>家庭物联网设备监测平台</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="auth-area">
+            <!-- 未登录时显示 -->
+            <div id="guestArea">
+                <a href="/login.html">登录</a>
+                <a href="/register.html" class="register-link">注册</a>
+            </div>
+
+            <!-- 登录后显示 -->
+            <button type="button" id="userArea" hidden>
+                <span class="user-avatar">👤</span>
+                <span id="currentUserName">未登录</span>
+            </button>
+        </div>
+
+        <div class="connection">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="deviceStatus">正在连接设备...</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- =========================
+         设备基本信息
+    ========================== -->
+    <section class="device-info">
+
+        <div>
+            <div class="info-card-heading">
+                <i data-lucide="cpu"></i>
+                <span class="label">设备编号</span>
+            </div>
+            <h2 id="deviceId">--</h2>
+        </div>
+
+        <div>
+            <div class="info-card-heading">
+                <i data-lucide="database"></i>
+                <span class="label">数据序号</span>
+            </div>
+            <h2 id="sequence">--</h2>
+        </div>
+
+        <div>
+            <div class="info-card-heading">
+                <i data-lucide="clock"></i>
+                <span class="label">运行时间</span>
+            </div>
+            <h2 id="uptime">--</h2>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         环境数据
+    ========================== -->
+    <h2 class="section-title section-title-icon">
+        <i data-lucide="activity"></i>
+        环境数据
+    </h2>
+
+    <section class="data-grid">
+
+        <div class="data-card">
+            <div class="data-card-heading">
+                <i data-lucide="thermometer"></i>
+                <span class="data-label">温度</span>
+            </div>
+            <div class="data-value">
+                <span id="temperature">--</span>
+                <small>°C</small>
+            </div>
+        </div>
+
+        <div class="data-card">
+            <div class="data-card-heading">
+                <i data-lucide="droplets"></i>
+                <span class="data-label">湿度</span>
+            </div>
+            <div class="data-value">
+                <span id="humidity">--</span>
+                <small>%</small>
+            </div>
+        </div>
+
+        <div class="data-card">
+            <div class="data-card-heading">
+                <i data-lucide="sun"></i>
+                <span class="data-label">光照模拟值</span>
+            </div>
+            <div class="data-value">
+                <span id="lightRaw">--</span>
+            </div>
+        </div>
+
+        <div class="data-card">
+            <div class="data-card-heading">
+                <i data-lucide="sun-medium"></i>
+                <span class="data-label">光敏数字状态</span>
+            </div>
+            <div class="data-value">
+                <span id="lightDigital">--</span>
+            </div>
+        </div>
+
+        <div class="data-card">
+            <div class="data-card-heading">
+                <i data-lucide="scan-eye"></i>
+                <span class="data-label">人体红外状态</span>
+            </div>
+            <div class="data-value">
+                <span id="pir">--</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         室内外环境对比
+    ========================== -->
+    <section class="environment-comparison">
+
+        <div class="comparison-heading">
+            <div>
+                <h2>
+                    <i data-lucide="cloud-sun"></i>
+                    室内外环境对比
+                </h2>
+                <p>结合室内传感器与室外天气，了解家庭环境变化</p>
+            </div>
+
+            <div class="weather-city-select">
+                <input
+                        type="text"
+                        id="weatherCity"
+                        value="上海"
+                        placeholder="输入城市名称"
+                >
+                <button type="button" id="searchWeather">
+                    <i data-lucide="search"></i>
+                    查询天气
+                </button>
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+
+            <!-- 室内环境 -->
+            <div class="environment-card indoor-card">
+
+                <div class="environment-card-heading">
+                    <div>
+                        <span class="environment-label">INDOOR</span>
+                        <h3>室内环境</h3>
+                    </div>
+                    <i data-lucide="house"></i>
+                </div>
+
+                <div class="main-temperature">
+                    <span id="indoorTemperature">--</span>
+                    <small>°C</small>
+                </div>
+
+                <div class="environment-description">
+                    当前室内温度
+                </div>
+
+                <div class="environment-details">
+
+                    <div>
+                        <span>湿度</span>
+                        <strong id="indoorHumidity">--%</strong>
+                    </div>
+
+                    <div>
+                        <span>光照模拟值</span>
+                        <strong id="indoorLight">--</strong>
+                    </div>
+
+                    <div>
+                        <span>人体感应</span>
+                        <strong id="indoorPir">--</strong>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 室外天气 -->
+            <div class="environment-card outdoor-card">
+
+                <div class="environment-card-heading">
+                    <div>
+                        <span class="environment-label">OUTDOOR</span>
+                        <h3>室外天气</h3>
+                    </div>
+                    <span class="environment-source">Open-Meteo API</span>
+                </div>
+
+                <div class="main-temperature">
+                    <span id="outdoorTemperature">--</span>
+                    <small>°C</small>
+                </div>
+
+                <div
+                        class="environment-description"
+                        id="outdoorWeatherDescription"
+                >
+                    等待天气数据...
+                </div>
+
+                <div class="environment-details">
+
+                    <div>
+                        <span>湿度</span>
+                        <strong id="outdoorHumidity">--%</strong>
+                    </div>
+
+                    <div>
+                        <span>体感温度</span>
+                        <strong id="outdoorApparentTemperature">--°C</strong>
+                    </div>
+
+                    <div>
+                        <span>风速</span>
+                        <strong id="outdoorWindSpeed">-- km/h</strong>
+                    </div>
+
+                </div>
+
+                <p class="weather-update" id="weatherUpdateTime">
+                    尚未获取天气
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 室内外差异 -->
+        <div class="environment-difference">
+
+            <div class="difference-heading">
+                <div>
+                    <h3>
+                        <i data-lucide="git-compare-arrows"></i>
+                        室内外环境差异
+                    </h3>
+                    <p>实时比较室内外温度与湿度</p>
+                </div>
+
+                <span class="difference-tag" id="differenceStatus">
+                    等待数据
+                </span>
+            </div>
+
+            <div class="difference-grid">
+
+                <div class="difference-item">
+                    <span>温度差</span>
+                    <strong id="temperatureDifference">--°C</strong>
+                    <p id="temperatureDifferenceText">等待数据</p>
+                </div>
+
+                <div class="difference-item">
+                    <span>湿度差</span>
+                    <strong id="humidityDifference">--%</strong>
+                    <p id="humidityDifferenceText">等待数据</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =========================
+       智能设备控制
+  ========================== -->
+    <section class="device-control">
+
+        <div class="control-heading">
+            <div>
+                <h2>
+                    <i data-lucide="sliders-horizontal"></i>
+                    智能设备控制
+                </h2>
+                <p>通过 MQTT 向 ESP32 发送设备控制指令</p>
+            </div>
+        </div>
+
+        <div class="control-grid">
+
+            <!-- 蜂鸣器控制卡片 -->
+            <div class="control-card">
+
+                <div class="control-card-top">
+                    <div class="control-icon">
+                        <i data-lucide="bell-ring"></i>
+                    </div>
+
+                    <span class="control-device-status" id="buzzerStatus">
+                    待连接
+                </span>
+                </div>
+
+                <div class="control-card-info">
+                    <h3>蜂鸣器</h3>
+                    <span>远程控制蜂鸣器开启与关闭</span>
+                </div>
+
+                <div class="control-actions">
+                    <button
+                            type="button"
+                            id="buzzerOn"
+                            class="buzzer-on">
+                        <i data-lucide="volume-2"></i>
+                        开启蜂鸣器
+                    </button>
+
+                    <button
+                            type="button"
+                            id="buzzerOff"
+                            class="buzzer-off">
+                        <i data-lucide="volume-x"></i>
+                        关闭蜂鸣器
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- LED 小灯控制卡片 -->
+            <div class="control-card">
+
+                <div class="control-card-top">
+                    <div class="control-icon">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+
+                    <span class="control-device-status" id="ledStatus">
+                    待连接
+                </span>
+                </div>
+
+                <div class="control-card-info">
+                    <h3>LED 小灯</h3>
+                    <span>远程控制 LED 小灯开启与关闭</span>
+                </div>
+
+                <div class="control-actions">
+                    <button
+                            type="button"
+                            id="ledOn"
+                            class="buzzer-on">
+                        <i data-lucide="sun"></i>
+                        开启小灯
+                    </button>
+
+                    <button
+                            type="button"
+                            id="ledOff"
+                            class="buzzer-off">
+                        <i data-lucide="moon"></i>
+                        关闭小灯
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="control-tip">
+            <i data-lucide="info"></i>
+            控制指令通过 MQTT 发送，设备实际执行状态需以后续设备回执为准。
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         AI 智能助手
+    ========================== -->
+    <section class="ai-assistant">
+
+        <div class="ai-heading">
+            <div>
+                <h2>
+                    <i data-lucide="sparkles"></i>
+                    AI 智能助手
+                </h2>
+                <p>智能分析家庭环境，随时解答你的问题</p>
+            </div>
+
+            <span class="ai-tag">AI POWERED</span>
+        </div>
+
+
+        <div class="ai-content">
+
+            <!-- 环境分析 -->
+            <div class="ai-analysis">
+
+                <div class="ai-card-heading">
+                    <div>
+                        <span class="ai-label">ENVIRONMENT ANALYSIS</span>
+                        <h3>智能环境分析</h3>
+                        <p>结合室内传感器与室外天气数据，获取个性化环境建议</p>
+                    </div>
+
+                    <span class="ai-icon">
+                        <i data-lucide="brain-circuit"></i>
+                    </span>
+                </div>
+
+                <button type="button" id="analyzeEnvironment">
+                    <i data-lucide="sparkles"></i>
+                    开始环境分析
+                </button>
+
+                <div class="ai-analysis-result" id="analysisResult">
+
+                    <div
+                            class="ai-result-placeholder"
+                            id="analysisPlaceholder"
+                    >
+                        <span>✧</span>
+                        <p>点击上方按钮，让 AI 为你分析当前家庭环境</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 自由对话 -->
+            <div class="ai-chat">
+
+                <div class="ai-card-heading">
+                    <div>
+                        <span class="ai-label">AI CHAT</span>
+                        <h3>AI 对话助手</h3>
+                        <p>有什么关于家庭环境或物联网的问题，都可以问我</p>
+                    </div>
+
+                    <span class="ai-status">
+                        <span></span>
+                        AI 在线
+                    </span>
+                </div>
+
+
+                <!-- 聊天消息区域 -->
+                <div class="ai-chat-messages" id="aiChatMessages">
+
+                    <div class="ai-message assistant-message">
+                        <div class="ai-message-avatar">AI</div>
+
+                        <div class="ai-message-content">
+                            你好！我是 HomeIoT AI 助手。
+                            <br>
+                            你可以让我分析家庭环境，也可以向我咨询各种问题。
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- 输入区域 -->
+                <div class="ai-chat-input">
+
+                    <textarea
+                            id="aiChatInput"
+                            placeholder="请输入你想咨询的问题..."
+                            rows="1"
+                    ></textarea>
+
+                    <button type="button" id="sendAiMessage">
+                        <i data-lucide="send"></i>
+                        发送
+                    </button>
+
+                </div>
+
+                <p class="ai-chat-tip">
+                    HomeIoT AI 助手 · 由 DeepSeek 提供智能支持
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         平台功能导航
+    ========================== -->
+    <section class="history-entry">
+
+        <section class="feature-navigation">
+
+            <div class="feature-heading">
+                <div>
+                    <h2>
+                        <i data-lucide="layout-grid"></i>
+                        平台功能
+                    </h2>
+                    <p>探索 HomeIoT 的数据管理与分析功能</p>
+                </div>
+
+                <span class="feature-tag">FEATURES</span>
+            </div>
+
+
+            <div class="feature-grid">
+
+                <!-- 历史数据 -->
+                <a
+                        href="/history.html"
+                        target="_blank"
+                        class="feature-card history-card"
+                >
+
+                    <div class="feature-icon">
+                        <i data-lucide="history"></i>
+                    </div>
+
+                    <div class="feature-content">
+                        <h3>历史数据</h3>
+                        <p>查看设备历史采集记录，追踪温湿度变化趋势</p>
+                    </div>
+
+                    <div class="feature-footer">
+                        <span>查看历史记录</span>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- 数据统计 -->
+                <a
+                        href="/statistics.html"
+                        target="_blank"
+                        class="feature-card statistics-card"
+                >
+
+                    <div class="feature-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <div class="feature-content">
+                        <h3>数据统计</h3>
+                        <p>分析环境数据，了解温度变化与采集情况</p>
+                    </div>
+
+                    <div class="feature-footer">
+                        <span>查看数据统计</span>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- 告警管理 -->
+                <a
+                        href="/alarm.html"
+                        target="_blank"
+                        class="feature-card alarm-card"
+                >
+
+                    <div class="feature-icon">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+
+                    <div class="feature-content">
+                        <h3>告警管理</h3>
+                        <p>监测室内环境异常，查看温湿度告警及恢复记录</p>
+                    </div>
+
+                    <div class="feature-footer">
+                        <span>查看告警记录</span>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- 最近更新时间 -->
+        <section class="update-info">
+            <span>最近更新时间：</span>
+            <span id="updateTime">等待数据...</span>
+        </section>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     退出登录确认弹窗
+========================== -->
+<div class="logout-modal" id="logoutModal" hidden>
+
+    <div class="logout-dialog">
+
+        <h2>退出登录</h2>
+
+        <p>
+            你当前已经登录 HomeIoT，确定要退出当前账号吗？
+        </p>
+
+        <div class="logout-actions">
+            <button type="button" id="cancelLogout">
+                取消
+            </button>
+
+            <button type="button" id="confirmLogout">
+                确认退出
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     第三方库
+========================== -->
+
+<!-- Markdown 解析 -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- HTML 安全过滤 -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<!-- Lucide 图标库 -->
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<!-- 初始化页面图标 -->
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+<script src="/js/app.js?v=3"></script>
+<script src="/js/auth.js"></script>
+
+</body>
+</html>

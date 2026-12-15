@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeIoT - 历史数据</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>HomeIoT</h1>
+        <p>家庭物联网设备监测平台</p>
+    </div>
+
+    <a href="/" class="back-link">← 返回实时监测</a>
+</header>
+
+<main class="container">
+
+    <section class="history-heading">
+        <div>
+            <h2>历史数据查询</h2>
+            <p>查看设备历史采集记录及环境变化趋势</p>
+        </div>
+    </section>
+
+    <!-- 温湿度折线图 -->
+    <section class="history-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>温湿度变化趋势</h3>
+                <p>当前页历史记录</p>
+            </div>
+            <span id="chartStatus">等待数据...</span>
+        </div>
+
+        <div class="chart-legend">
+            <span class="legend-item">
+                <i class="legend-dot temperature-dot"></i>
+                温度（°C）
+            </span>
+            <span class="legend-item">
+                <i class="legend-dot humidity-dot"></i>
+                湿度（%）
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="historyChart"></canvas>
+        </div>
+
+        <p class="chart-tip">
+            左侧纵轴为温度，右侧纵轴为湿度
+        </p>
+    </section>
+
+    <!-- 历史记录表格 -->
+    <section class="history-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>历史采集记录</h3>
+                <p>设备上传的数据记录</p>
+            </div>
+            <span id="recordCount">共 0 条记录</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="history-table">
+                <thead>
+                <tr>
+                    <th>设备编号</th>
+                    <th>数据序号</th>
+                    <th>温度（°C）</th>
+                    <th>湿度（%）</th>
+                    <th>光照模拟值</th>
+                    <th>光照状态</th>
+                    <th>人体感应</th>
+                    <th>采集时间</th>
+                </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        正在加载历史数据...
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pagination">
+            <span id="pageInfo">第 1 页 / 共 0 页</span>
+
+            <div class="page-buttons">
+                <button id="prevPage" disabled>上一页</button>
+                <button id="nextPage" disabled>下一页</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/history.js"></script>
+</body>
+</html>

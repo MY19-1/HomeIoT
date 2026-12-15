@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据统计 - HomeIoT</title>
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>HomeIoT</h1>
+    <p>智能家居环境监测平台</p>
+</header>
+
+<main class="container">
+
+    <div class="statistics-heading">
+        <div>
+            <h2>环境数据统计</h2>
+            <p>对设备采集的历史环境数据进行汇总分析</p>
+        </div>
+        <a href="/" class="back-link">返回首页</a>
+    </div>
+
+    <section class="statistics-grid">
+
+        <div class="statistics-card">
+            <div class="statistics-label">平均温度</div>
+            <div class="statistics-value" id="averageTemp">--</div>
+            <div class="statistics-unit">℃</div>
+        </div>
+
+        <div class="statistics-card">
+            <div class="statistics-label">最高温度</div>
+            <div class="statistics-value" id="maxTemp">--</div>
+            <div class="statistics-unit">℃</div>
+        </div>
+
+        <div class="statistics-card">
+            <div class="statistics-label">最低温度</div>
+            <div class="statistics-value" id="minTemp">--</div>
+            <div class="statistics-unit">℃</div>
+        </div>
+
+        <div class="statistics-card">
+            <div class="statistics-label">历史采集总数</div>
+            <div class="statistics-value" id="dataCount">--</div>
+            <div class="statistics-unit">条记录</div>
+        </div>
+
+    </section>
+
+    <div class="statistics-update" id="updateTime">
+        正在加载统计数据...
+    </div>
+
+    <div class="statistics-navigation">
+        <a href="/history.html" class="history-link">查看历史数据 →</a>
+    </div>
+
+</main>
+
+<script src="/js/statistics.js"></script>
+</body>
+</html>
