@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录 - HomeIoT</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body >
+
+<header class="header">
+    <div>
+        <h1>HomeIoT</h1>
+        <p>家庭物联网设备监测平台</p>
+    </div>
+</header>
+
+<main class="auth-container">
+    <section class="auth-card">
+        <h2>欢迎回来</h2>
+        <p class="auth-description">登录 HomeIoT，管理你的家庭设备</p>
+
+        <form id="loginForm">
+            <div class="auth-form-group">
+                <label for="account">用户名 / 邮箱</label>
+                <input
+                        type="text"
+                        id="account"
+                        name="account"
+                        placeholder="请输入用户名或邮箱"
+                        required
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">密码</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="请输入密码"
+                        required
+                >
+            </div>
+
+            <button type="submit" class="auth-button">登录</button>
+        </form>
+
+        <p id="loginMessage" class="auth-message"></p>
+
+        <p class="auth-switch">
+            还没有账号？
+            <a href="/register.html">立即注册</a>
+        </p>
+    </section>
+</main>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

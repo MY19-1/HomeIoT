@@ -1,0 +1,2225 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263247;
+}
+
+.header {
+    background: #172b4d;
+    color: white;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #b9c7dc;
+    font-size: 14px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #999;
+}
+
+.status-dot.online {
+    background: #35c98b;
+}
+
+.status-dot.offline {
+    background: #f05252;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.device-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.device-info > div,
+.data-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.05);
+}
+
+.label,
+.data-label {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.device-info h2 {
+    margin-top: 12px;
+    font-size: 22px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.data-value {
+    margin-top: 18px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #2463a5;
+}
+
+.data-value small {
+    font-size: 16px;
+    color: #8290a5;
+}
+
+.update-info {
+    margin-top: 25px;
+    color: #8290a5;
+    font-size: 13px;
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    .device-info {
+        grid-template-columns: 1fr;
+    }
+
+    .data-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header {
+        padding: 20px;
+    }
+}
+
+/* 首页：历史数据入口 */
+.history-entry {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.history-entry h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.history-entry p {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.history-link,
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #2463a5;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.history-link:hover {
+    background: #174c86;
+}
+
+.back-link {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* 历史查询页面 */
+.history-heading {
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.history-heading p {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.history-panel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.05);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.panel-heading p,
+.panel-heading > span {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.temperature-dot {
+    background: #2463a5;
+}
+
+.humidity-dot {
+    background: #e39a36;
+}
+
+.chart-container {
+    width: 100%;
+    height: 300px;
+    position: relative;
+}
+
+.chart-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.chart-tip {
+    text-align: center;
+    font-size: 12px;
+    color: #8290a5;
+    margin-top: 10px;
+}
+
+/* 历史记录表格 */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid #edf1f6;
+    white-space: nowrap;
+}
+
+.history-table th {
+    background: #f6f8fb;
+    color: #52627a;
+    font-weight: 600;
+}
+
+.history-table td {
+    color: #52627a;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.empty-message {
+    padding: 35px !important;
+    color: #8290a5 !important;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.pagination > span {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.page-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.page-buttons button {
+    padding: 9px 17px;
+    border: 1px solid #dce4ee;
+    border-radius: 6px;
+    background: white;
+    color: #2463a5;
+    cursor: pointer;
+}
+
+.page-buttons button:hover:not(:disabled) {
+    background: #2463a5;
+    color: white;
+}
+
+.page-buttons button:disabled {
+    color: #aab4c2;
+    background: #f3f5f8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .history-entry {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-panel {
+        padding: 16px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .back-link {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================
+   HomeIoT 功能导航卡片
+========================== */
+
+.feature-navigation {
+    margin-top: 35px;
+}
+
+.feature-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.feature-heading h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.feature-heading p {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.feature-tag {
+    color: #8290a5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 25px;
+    border-radius: 16px;
+    background: white;
+    text-decoration: none;
+    color: #263247;
+    border: 1px solid #edf1f6;
+    box-shadow: 0 4px 16px rgba(30, 50, 80, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(30, 50, 80, 0.12);
+}
+
+.feature-card:active {
+    transform: translateY(-2px) scale(0.985);
+}
+
+.feature-card:focus-visible {
+    outline: 3px solid #8bbcf0;
+    outline-offset: 4px;
+}
+
+.feature-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.history-card .feature-icon {
+    background: #e8f1fc;
+    color: #2463a5;
+}
+
+.statistics-card .feature-icon {
+    background: #e5f6ef;
+    color: #20a477;
+}
+
+.feature-content h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.feature-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8290a5;
+}
+
+.feature-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.history-card .feature-footer {
+    color: #2463a5;
+}
+
+.statistics-card .feature-footer {
+    color: #20a477;
+}
+
+.feature-arrow {
+    font-size: 22px;
+    transition: transform 0.25s ease;
+}
+
+.feature-card:hover .feature-arrow {
+    transform: translateX(7px);
+}
+
+@media (max-width: 700px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: 190px;
+    }
+}
+
+/* ==========================
+   数据统计页面
+========================== */
+
+.statistics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 25px;
+}
+
+.statistics-heading h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.statistics-heading p {
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.statistics-card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #edf1f6;
+    box-shadow: 0 4px 16px rgba(30, 50, 80, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.statistics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 50, 80, 0.1);
+}
+
+.statistics-label {
+    color: #8290a5;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.statistics-value {
+    display: inline-block;
+    color: #263247;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.statistics-unit {
+    display: inline-block;
+    margin-left: 8px;
+    color: #8290a5;
+    font-size: 14px;
+}
+
+.statistics-update {
+    margin-top: 22px;
+    color: #8290a5;
+    font-size: 13px;
+    text-align: right;
+}
+
+.statistics-navigation {
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+.auth-container {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px 35px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(23, 43, 77, 0.08);
+}
+
+.auth-card h2 {
+    color: #172b4d;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-description {
+    color: #8492a6;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form-group label {
+    display: block;
+    color: #263247;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.auth-form-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    color: #263247;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form-group input:focus {
+    border-color: #3978d6;
+    box-shadow: 0 0 0 3px rgba(57, 120, 214, 0.1);
+}
+
+.auth-form-group input::placeholder {
+    color: #aab4c3;
+}
+
+.auth-button {
+    width: 100%;
+    height: 46px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 7px;
+    background: #245ba8;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-button:hover {
+    background: #174783;
+}
+
+.auth-message {
+    min-height: 22px;
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+    color: #d9534f;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #8492a6;
+}
+
+.auth-switch a {
+    color: #245ba8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h2 {
+        font-size: 23px;
+    }
+}
+
+/* 首页右侧导航 */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.auth-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.auth-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.auth-nav .register-link {
+    background: #3978d6;
+}
+
+.auth-nav .register-link:hover {
+    background: #2863b8;
+}
+
+@media (max-width: 600px) {
+    .header-right {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .auth-nav {
+        gap: 4px;
+    }
+}
+/* 首页用户状态区域 */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.auth-area {
+    display: flex;
+    align-items: center;
+}
+
+#guestArea {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+#guestArea a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#guestArea .register-link {
+    color: #ffffff;
+}
+
+#userArea {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e8f0fa;
+}
+
+/* 退出登录弹窗 */
+.logout-modal[hidden] {
+    display: none;
+}
+
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.logout-dialog {
+    width: 100%;
+    max-width: 380px;
+    padding: 28px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.logout-dialog h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+}
+
+.logout-dialog p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.logout-actions button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#cancelLogout {
+    background: #f0f0f0;
+    color: #333;
+}
+
+#confirmLogout {
+    background: #315f91;
+    color: #fff;
+}
+#guestArea[hidden],
+#userArea[hidden] {
+    display: none;
+}
+/* 图片验证码区域 */
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.captcha-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.captcha-row img {
+    width: 130px;
+    height: 45px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.email-code-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.email-code-row input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+}
+
+.email-code-row button {
+    width: auto;
+    flex: 0 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* =====================================
+   HomeIoT 首页深色科技风主题
+===================================== */
+
+body.home-page {
+    background: #0b1220;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+.home-page .header {
+    background: #111c2e;
+    border-bottom: 1px solid #26364d;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.home-page .container {
+    max-width: 1200px;
+}
+
+/* 设备信息卡片 */
+.home-page .device-info > div,
+.home-page .data-card {
+    background: #162338;
+    border: 1px solid #263a55;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.home-page .device-info > div:hover,
+.home-page .data-card:hover {
+    transform: translateY(-3px);
+    border-color: #3978b9;
+}
+
+.home-page .label,
+.home-page .data-label {
+    color: #91a4bd;
+}
+
+.home-page .device-info h2,
+.home-page .section-title,
+.home-page .feature-heading h2 {
+    color: #e2e8f0;
+}
+
+.home-page .data-value {
+    color: #65b7ff;
+}
+
+.home-page .data-value small {
+    color: #91a4bd;
+}
+
+/* 室内外环境对比区域 */
+.home-page .environment-comparison {
+    margin-top: 38px;
+    padding: 28px;
+    border: 1px solid #263a55;
+    border-radius: 18px;
+    background: #111e31;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.home-page .comparison-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.home-page .comparison-heading h2 {
+    color: #eaf2ff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.home-page .comparison-heading p {
+    color: #8fa3bd;
+    font-size: 13px;
+}
+
+/* 城市搜索 */
+.home-page .weather-city-select {
+    display: flex;
+    gap: 10px;
+}
+
+.home-page .weather-city-select input {
+    width: 160px;
+    padding: 10px 13px;
+    border: 1px solid #344b69;
+    border-radius: 8px;
+    outline: none;
+    background: #0d192a;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.home-page .weather-city-select input:focus {
+    border-color: #55aaff;
+    box-shadow: 0 0 0 3px rgba(85, 170, 255, 0.12);
+}
+
+.home-page .weather-city-select button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #2878c7;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.home-page .weather-city-select button:hover {
+    background: #3994e8;
+}
+
+.home-page .weather-city-select button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 室内外并排布局 */
+.home-page .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-page .environment-card {
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid;
+    min-width: 0;
+}
+
+.home-page .indoor-card {
+    background: linear-gradient(145deg, #172e49, #15243a);
+    border-color: #28527c;
+}
+
+.home-page .outdoor-card {
+    background: linear-gradient(145deg, #302b27, #242638);
+    border-color: #65513c;
+}
+
+.home-page .environment-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-page .environment-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8daecc;
+}
+
+.home-page .outdoor-card .environment-label {
+    color: #e5b96f;
+}
+
+.home-page .environment-card h3 {
+    color: #e7effb;
+    font-size: 18px;
+}
+
+.home-page .environment-source {
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: rgba(91, 163, 230, 0.13);
+    color: #82c1ff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.home-page .outdoor-card .environment-source {
+    background: rgba(226, 177, 100, 0.12);
+    color: #e9bd78;
+}
+
+/* 温度主数据 */
+.home-page .main-temperature {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 28px;
+}
+
+.home-page .main-temperature span {
+    color: #75bdff;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-page .outdoor-card .main-temperature span {
+    color: #f2c47e;
+}
+
+.home-page .main-temperature small {
+    color: #a5b5ca;
+    font-size: 19px;
+}
+
+.home-page .environment-description {
+    margin-top: 5px;
+    color: #91a4bd;
+    font-size: 13px;
+}
+
+.home-page .environment-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(160, 190, 220, 0.15);
+}
+
+.home-page .environment-details > div {
+    min-width: 0;
+}
+
+.home-page .environment-details span {
+    display: block;
+    margin-bottom: 9px;
+    color: #91a4bd;
+    font-size: 12px;
+}
+
+.home-page .environment-details strong {
+    display: block;
+    color: #e3edf9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.home-page .weather-update {
+    margin-top: 17px;
+    color: #879bb5;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* 室内外差异区域 */
+.home-page .environment-difference {
+    margin-top: 22px;
+    padding: 23px;
+    border: 1px solid #30445f;
+    border-radius: 14px;
+    background: #17263b;
+}
+
+.home-page .difference-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.home-page .difference-heading h3 {
+    color: #e4edf9;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.home-page .difference-heading p {
+    color: #91a4bd;
+    font-size: 12px;
+}
+
+.home-page .difference-tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(58, 190, 139, 0.12);
+    color: #5bd5a5;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.home-page .difference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.home-page .difference-item {
+    padding: 18px;
+    border-radius: 10px;
+    background: #101d30;
+}
+
+.home-page .difference-item > span {
+    color: #91a4bd;
+    font-size: 13px;
+}
+
+.home-page .difference-item strong {
+    display: block;
+    margin: 12px 0 8px;
+    color: #76bdff;
+    font-size: 27px;
+}
+
+.home-page .difference-item p {
+    color: #91a4bd;
+    font-size: 12px;
+}
+
+/* 平台功能区域 */
+.home-page .history-entry {
+    display: block;
+    margin-top: 30px;
+    padding: 25px;
+    background: #111e31;
+    border: 1px solid #263a55;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-page .feature-heading {
+    margin-top: 0;
+}
+
+.home-page .feature-heading p,
+.home-page .feature-card p {
+    color: #91a4bd;
+}
+
+.home-page .feature-card {
+    background: #17263b;
+    color: #e2e8f0;
+    border-color: #2b405b;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.home-page .feature-card:hover {
+    border-color: #477eaf;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.home-page .feature-content h3 {
+    color: #e2eaf5;
+}
+
+.home-page .feature-tag {
+    color: #7890ad;
+}
+
+.home-page .update-info {
+    color: #8298b3;
+}
+
+/* 首页移动端适配 */
+@media (max-width: 700px) {
+    .home-page .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .environment-comparison {
+        padding: 18px;
+    }
+
+    .home-page .comparison-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-page .weather-city-select {
+        width: 100%;
+    }
+
+    .home-page .weather-city-select input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .home-page .environment-card {
+        padding: 20px;
+    }
+
+    .home-page .difference-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-page .environment-details {
+        gap: 7px;
+    }
+
+    .home-page .environment-details strong {
+        font-size: 12px;
+    }
+
+    .home-page .main-temperature span {
+        font-size: 40px;
+    }
+
+    .home-page .difference-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+.home-page .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-page .brand-block > img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.home-page .brand-text h1 {
+    margin: 0;
+}
+
+.home-page .brand-text p {
+    margin: 6px 0 0;
+}
+
+/* =====================================
+   HomeIoT AI 智能助手
+===================================== */
+
+.home-page .ai-assistant {
+    margin-top: 30px;
+    padding: 28px;
+    border: 1px solid #263a55;
+    border-radius: 18px;
+    background: #111e31;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.home-page .ai-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.home-page .ai-heading h2 {
+    color: #eaf2ff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.home-page .ai-heading p {
+    color: #8fa3bd;
+    font-size: 13px;
+}
+
+.home-page .ai-tag,
+.home-page .ai-label {
+    color: #62c9ee;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* AI 内容布局 */
+
+.home-page .ai-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+.home-page .ai-analysis,
+.home-page .ai-chat {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #2b405b;
+    border-radius: 15px;
+    background: #17263b;
+}
+
+/* 卡片标题 */
+
+.home-page .ai-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.home-page .ai-card-heading h3 {
+    margin: 8px 0;
+    color: #e7effb;
+    font-size: 18px;
+}
+
+.home-page .ai-card-heading p {
+    color: #91a4bd;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.home-page .ai-icon {
+    color: #5edbff;
+    font-size: 30px;
+}
+
+/* 环境分析按钮 */
+
+.home-page #analyzeEnvironment {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #2479bd, #168eae);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.home-page #analyzeEnvironment:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.home-page #analyzeEnvironment:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 环境分析结果 */
+
+.home-page .ai-analysis-result {
+    min-height: 180px;
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #30445f;
+    border-radius: 10px;
+    background: #101d30;
+    color: #d4e3f5;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.home-page .ai-result-placeholder {
+    display: flex;
+    min-height: 140px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    color: #8298b3;
+}
+
+.home-page .ai-result-placeholder span {
+    color: #5edbff;
+    font-size: 32px;
+}
+
+/* AI 在线状态 */
+
+.home-page .ai-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #65d6a7;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.home-page .ai-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35c98b;
+    box-shadow: 0 0 8px rgba(53, 201, 139, 0.6);
+}
+
+/* 聊天消息区域 */
+
+.home-page .ai-chat-messages {
+    height: 280px;
+    padding: 16px;
+    overflow-y: auto;
+    border: 1px solid #30445f;
+    border-radius: 10px;
+    background: #101d30;
+}
+
+.home-page .ai-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.home-page .ai-message:last-child {
+    margin-bottom: 0;
+}
+
+.home-page .ai-message-avatar {
+    display: flex;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: #16496b;
+    color: #70d9ff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.home-page .ai-message-content {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 4px 12px 12px 12px;
+    background: #1c3049;
+    color: #d7e5f5;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.home-page .user-message {
+    justify-content: flex-end;
+}
+
+.home-page .user-message .ai-message-content {
+    border-radius: 12px 4px 12px 12px;
+    background: #17558a;
+    color: white;
+}
+
+/* 聊天输入区域 */
+
+.home-page .ai-chat-input {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.home-page .ai-chat-input textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    max-height: 110px;
+    resize: vertical;
+    padding: 11px 13px;
+    border: 1px solid #344b69;
+    border-radius: 9px;
+    outline: none;
+    background: #0d192a;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.home-page .ai-chat-input textarea:focus {
+    border-color: #55aaff;
+    box-shadow: 0 0 0 3px rgba(85, 170, 255, 0.12);
+}
+
+.home-page .ai-chat-input textarea::placeholder {
+    color: #71849d;
+}
+
+.home-page #sendAiMessage {
+    flex-shrink: 0;
+    padding: 12px 19px;
+    border: none;
+    border-radius: 9px;
+    background: #2878c7;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.home-page #sendAiMessage:hover {
+    background: #3994e8;
+}
+
+.home-page #sendAiMessage:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.home-page .ai-chat-tip {
+    margin-top: 12px;
+    color: #71849d;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* AI 模块移动端适配 */
+
+@media (max-width: 850px) {
+    .home-page .ai-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .home-page .ai-assistant {
+        padding: 18px;
+    }
+
+    .home-page .ai-analysis,
+    .home-page .ai-chat {
+        padding: 17px;
+    }
+
+    .home-page .ai-heading {
+        align-items: flex-start;
+    }
+
+    .home-page .ai-tag {
+        font-size: 9px;
+    }
+}
+/* ==============================
+   AI 对话 Markdown 样式
+   ============================== */
+
+/* 标题 */
+.ai-message-content h1,
+.ai-message-content h2,
+.ai-message-content h3,
+.ai-message-content h4 {
+    margin: 14px 0 8px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.ai-message-content h1 {
+    font-size: 21px;
+}
+
+.ai-message-content h2 {
+    font-size: 19px;
+}
+
+.ai-message-content h3 {
+    font-size: 17px;
+}
+
+.ai-message-content h4 {
+    font-size: 15px;
+}
+
+/* 段落 */
+.ai-message-content p {
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+/* 列表 */
+.ai-message-content ul,
+.ai-message-content ol {
+    margin: 8px 0;
+    padding-left: 24px;
+}
+
+.ai-message-content li {
+    margin: 5px 0;
+    line-height: 1.7;
+}
+
+/* 加粗 */
+.ai-message-content strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* 行内代码 */
+.ai-message-content code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #7dd3fc;
+    font-size: 0.9em;
+}
+
+/* 代码块 */
+.ai-message-content pre {
+    margin: 12px 0;
+    padding: 14px;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ai-message-content pre code {
+    padding: 0;
+    background: transparent;
+    color: #d1d5db;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 引用 */
+.ai-message-content blockquote {
+    margin: 10px 0;
+    padding: 8px 14px;
+    border-left: 3px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    color: #cbd5e1;
+}
+
+/* 分割线 */
+.ai-message-content hr {
+    margin: 14px 0;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 表格 */
+.ai-message-content table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ai-message-content th,
+.ai-message-content td {
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: left;
+}
+
+.ai-message-content th {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 链接 */
+.ai-message-content a {
+    color: #38bdf8;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* 图片 */
+.ai-message-content img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* AI 环境分析结果 */
+.ai-analysis-result .ai-message-content {
+    width: 100%;
+    box-sizing: border-box;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.ai-analysis-result .ai-message-content h1,
+.ai-analysis-result .ai-message-content h2,
+.ai-analysis-result .ai-message-content h3 {
+    margin: 18px 0 10px;
+    color: #60a5fa;
+}
+
+.ai-analysis-result .ai-message-content p {
+    margin: 10px 0;
+}
+
+.ai-analysis-result .ai-message-content ul,
+.ai-analysis-result .ai-message-content ol {
+    padding-left: 24px;
+    margin: 10px 0;
+}
+
+.ai-analysis-result .ai-message-content li {
+    margin: 6px 0;
+}
+
+.ai-analysis-result .ai-message-content strong {
+    color: #93c5fd;
+}
+
+.ai-analysis-result .ai-message-content blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 3px solid #60a5fa;
+    background: rgba(96, 165, 250, 0.08);
+    border-radius: 4px;
+}
+
+.ai-analysis-result .ai-message-content pre {
+    overflow-x: auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================
+   HomeIoT 首页视觉增强：统一图标与卡片
+===================================== */
+
+/* 模块标题 */
+.home-page .section-title-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-page .section-title-icon svg {
+    width: 19px;
+    height: 19px;
+    color: #55b9ff;
+}
+
+/* 设备信息卡片 */
+.home-page .info-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.home-page .info-card-heading svg {
+    width: 16px;
+    height: 16px;
+    color: #55b9ff;
+}
+
+.home-page .device-info > div {
+    padding: 21px;
+}
+
+/* 环境数据卡片 */
+.home-page .data-card {
+    padding: 21px;
+}
+
+.home-page .data-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.home-page .data-card-heading svg {
+    width: 17px;
+    height: 17px;
+    color: #55b9ff;
+}
+
+.home-page .data-value {
+    margin-top: 15px;
+}
+
+/* 卡片统一过渡效果 */
+.home-page .device-info > div,
+.home-page .data-card,
+.home-page .environment-card,
+.home-page .ai-analysis,
+.home-page .ai-chat,
+.home-page .feature-card {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* 室内外区域标题图标 */
+.home-page .comparison-heading h2,
+.home-page .ai-heading h2,
+.home-page .feature-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* 天气查询按钮 */
+.home-page .weather-city-select button,
+.home-page #analyzeEnvironment,
+.home-page #sendAiMessage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* AI 模块图标 */
+.home-page .ai-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(45, 174, 224, 0.12);
+}
+
+.home-page .ai-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* 平台功能图标 */
+.home-page .feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+}
+
+.home-page .feature-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* 图标统一线条 */
+.home-page svg {
+    stroke-width: 1.8;
+}
+
+/* 设备状态和在线状态 */
+.home-page .connection {
+    color: #b5c5da;
+}
+
+/* 小屏幕布局 */
+@media (max-width: 700px) {
+    .home-page .device-info {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .home-page .data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .home-page .data-card {
+        padding: 16px;
+    }
+}
+
+/* ========================================
+   智能设备控制区域
+======================================== */
+
+.device-control {
+    width: 100%;
+    margin: 28px 0;
+    padding: 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(17, 35, 62, 0.95),
+        rgba(12, 25, 46, 0.95)
+    );
+    border: 1px solid rgba(74, 144, 226, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* 标题区域 */
+
+.control-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.control-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    color: #e8f1ff;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.control-heading h2 i {
+    width: 22px;
+    height: 22px;
+    color: #55aaff;
+}
+
+.control-heading p {
+    margin: 0;
+    color: #8fa7c5;
+    font-size: 13px;
+}
+
+.control-tag {
+    padding: 7px 12px;
+    color: #65b8ff;
+    background: rgba(48, 139, 226, 0.12);
+    border: 1px solid rgba(75, 163, 245, 0.25);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* 控制卡片布局 */
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.control-card {
+    padding: 22px;
+    background: rgba(25, 47, 76, 0.72);
+    border: 1px solid rgba(108, 157, 211, 0.18);
+    border-radius: 14px;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.control-card:hover {
+    border-color: rgba(77, 166, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+/* 卡片顶部 */
+
+.control-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.control-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: #65b8ff;
+    background: rgba(54, 147, 235, 0.15);
+    border: 1px solid rgba(83, 169, 248, 0.2);
+    border-radius: 13px;
+}
+
+.control-icon i {
+    width: 24px;
+    height: 24px;
+}
+
+/* 设备状态 */
+
+.control-device-status {
+    padding: 6px 12px;
+    color: #aabbd0;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* 设备信息 */
+
+.control-card-info h3 {
+    margin: 0 0 8px;
+    color: #edf5ff;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.control-card-info p {
+    margin: 0 0 8px;
+    color: #65b8ff;
+    font-size: 13px;
+}
+
+.control-card-info span {
+    display: block;
+    color: #8fa7c5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 控制按钮 */
+
+.control-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.control-actions button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-actions button i {
+    width: 16px;
+    height: 16px;
+}
+
+.control-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.control-actions button:active {
+    transform: scale(0.97);
+}
+
+.control-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 开启按钮 */
+
+.buzzer-on {
+    background: linear-gradient(135deg, #1685dc, #2563eb);
+    border-color: rgba(96, 165, 250, 0.35) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* 关闭按钮 */
+
+.buzzer-off {
+    background: rgba(71, 85, 105, 0.45);
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #cbd5e1 !important;
+}
+
+.buzzer-off:hover {
+    background: rgba(100, 116, 139, 0.5);
+}
+
+/* 底部提示 */
+
+.control-tip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    color: #8199b6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.control-tip i {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: #55aaff;
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+
+    .device-control {
+        padding: 17px;
+        margin: 20px 0;
+    }
+
+    .control-heading {
+        align-items: flex-start;
+    }
+
+    .control-heading h2 {
+        font-size: 17px;
+    }
+
+    .control-tag {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+    .control-card {
+        padding: 17px;
+    }
+
+    .control-actions {
+        flex-direction: column;
+    }
+
+    .control-actions button {
+        width: 100%;
+    }
+}

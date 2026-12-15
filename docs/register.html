@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - HomeIoT</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>HomeIoT</h1>
+        <p>家庭物联网设备监测平台</p>
+    </div>
+</header>
+
+<main class="auth-container">
+    <section class="auth-card">
+        <h2>创建账号</h2>
+        <p class="auth-description">注册 HomeIoT，开始管理你的家庭设备</p>
+
+        <form id="registerForm">
+            <div class="auth-form-group">
+                <label for="username">用户名</label>
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="请输入用户名"
+                        required
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="email">邮箱</label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="请输入常用且有效的邮箱，设备异常时将向该邮箱发送告警"
+                        required
+                >
+            </div>
+
+            <!-- 图片验证码 -->
+            <div class="auth-form-group">
+                <label for="captchaCode">图片验证码</label>
+                <div class="captcha-row">
+                    <input
+                            type="text"
+                            id="captchaCode"
+                            placeholder="请输入图片验证码"
+                            maxlength="4"
+                            required
+                    >
+                    <img
+                            id="captchaImage"
+                            src="/user/captcha"
+                            alt="图片验证码"
+                            title="点击刷新验证码"
+                    >
+                </div>
+            </div>
+
+            <!-- 邮箱验证码 -->
+            <div class="auth-form-group">
+                <label for="emailCode">邮箱验证码</label>
+                <div class="email-code-row">
+                    <input
+                            type="text"
+                            id="emailCode"
+                            placeholder="请输入邮箱验证码"
+                            maxlength="6"
+                            required
+                    >
+                    <button
+                            type="button"
+                            id="sendEmailCodeBtn"
+                            class="auth-button"
+                    >
+                        发送验证码
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">密码</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="请输入密码"
+                        required
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="confirmPassword">确认密码</label>
+                <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="请再次输入密码"
+                        required
+                >
+            </div>
+
+            <button type="submit" class="auth-button">
+                立即注册
+            </button>
+        </form>
+
+        <p id="registerMessage" class="auth-message"></p>
+
+        <p class="auth-switch">
+            已经有账号？
+            <a href="/login.html">立即登录</a>
+        </p>
+    </section>
+</main>
+
+<script src="/js/register.js"></script>
+</body>
+</html>
