@@ -1,5 +1,60 @@
 
+// HomeIoT GitHub Pages 静态展示版
+// 告警数据均为模拟数据，不连接真实后端。
+
 const alarmTable = document.getElementById("alarmTable");
+
+// 模拟告警数据
+const demoAlarms = [
+    {
+        alarmType: "TEMPERATURE_HIGH",
+        message: "室内温度超过安全阈值",
+        alarmValue: "32.6℃",
+        createTime: "2026-12-15T09:32:15",
+        recoveryTime: null,
+        status: "ACTIVE"
+    },
+    {
+        alarmType: "HUMIDITY_LOW",
+        message: "室内湿度低于正常范围",
+        alarmValue: "26%",
+        createTime: "2026-12-15T08:45:20",
+        recoveryTime: null,
+        status: "ACTIVE"
+    },
+    {
+        alarmType: "TEMPERATURE_HIGH",
+        message: "室内温度超过安全阈值",
+        alarmValue: "31.8℃",
+        createTime: "2026-12-14T16:20:10",
+        recoveryTime: "2026-12-14T16:28:35",
+        status: "RECOVERED"
+    },
+    {
+        alarmType: "HUMIDITY_LOW",
+        message: "室内湿度低于正常范围",
+        alarmValue: "28%",
+        createTime: "2026-12-14T10:15:42",
+        recoveryTime: "2026-12-14T10:32:18",
+        status: "RECOVERED"
+    },
+    {
+        alarmType: "TEMPERATURE_LOW",
+        message: "室内温度低于安全阈值",
+        alarmValue: "8.5℃",
+        createTime: "2026-12-13T22:10:05",
+        recoveryTime: "2026-12-13T22:35:40",
+        status: "RECOVERED"
+    },
+    {
+        alarmType: "HUMIDITY_HIGH",
+        message: "室内湿度超过正常范围",
+        alarmValue: "76%",
+        createTime: "2026-12-13T14:05:30",
+        recoveryTime: "2026-12-13T14:18:12",
+        status: "RECOVERED"
+    }
+];
 
 // 告警类型转换
 function getAlarmType(type) {
@@ -22,114 +77,82 @@ function formatTime(time) {
     return String(time).replace("T", " ");
 }
 
-// 获取告警数据
-async function loadAlarms() {
-    alarmTable.innerHTML = `
-        <tr>
-            <td colspan="6" class="loading">正在加载告警数据...</td>
-        </tr>
-    `;
+// 加载模拟告警数据
+function loadAlarms() {
+    if (!alarmTable) return;
 
-    try {
-        const response = await fetch("/alarm");
+    // 复制数据，避免直接修改原始数组
+    const alarms = [...demoAlarms];
 
-        if (!response.ok) {
-            throw new Error("请求失败：" + response.status);
-        }
+    // 最新告警排在前面
+    alarms.sort((a, b) =>
+        new Date(b.createTime) - new Date(a.createTime)
+    );
 
-        const alarms = await response.json();
+    // 统计告警数量
+    const total = alarms.length;
 
-        // 最新的告警排在前面
-        alarms.sort((a, b) =>
-            new Date(b.createTime) - new Date(a.createTime)
-        );
+    const active = alarms.filter(
+        alarm => alarm.status === "ACTIVE"
+    ).length;
 
-        // 统计告警数量
-        const total = alarms.length;
+    const recovered = alarms.filter(
+        alarm => alarm.status === "RECOVERED"
+    ).length;
 
-        const active = alarms.filter(
-            alarm => alarm.status === "ACTIVE"
-        ).length;
+    // 更新统计卡片
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("activeCount").textContent = active;
+    document.getElementById("recoveredCount").textContent = recovered;
 
-        const recovered = alarms.filter(
-            alarm => alarm.status === "RECOVERED"
-        ).length;
+    // 清空原有表格
+    alarmTable.replaceChildren();
 
-        document.getElementById("totalCount").textContent = total;
-        document.getElementById("activeCount").textContent = active;
-        document.getElementById("recoveredCount").textContent = recovered;
+    // 展示告警记录
+    alarms.forEach(alarm => {
+        const row = document.createElement("tr");
 
-        // 没有告警记录
-        if (total === 0) {
-            alarmTable.innerHTML = `
-                <tr>
-                    <td colspan="6" class="empty">
-                        暂无告警记录，当前没有检测到异常事件
-                    </td>
-                </tr>
-            `;
-            return;
-        }
+        const cells = [
+            getAlarmType(alarm.alarmType),
+            alarm.message || "--",
+            alarm.alarmValue ?? "--",
+            formatTime(alarm.createTime),
+            formatTime(alarm.recoveryTime)
+        ];
 
-        // 展示告警记录
-        alarmTable.replaceChildren();
-
-        alarms.forEach(alarm => {
-            const row = document.createElement("tr");
-
-            const cells = [
-                getAlarmType(alarm.alarmType),
-                alarm.message || "--",
-                alarm.alarmValue ?? "--",
-                formatTime(alarm.createTime),
-                formatTime(alarm.recoveryTime)
-            ];
-
-            cells.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            // 告警状态
-            const statusCell = document.createElement("td");
-            const status = document.createElement("span");
-
-            if (alarm.status === "ACTIVE") {
-                status.className = "status active";
-                status.textContent = "处理中";
-            } else {
-                status.className = "status recovered";
-                status.textContent = "已恢复";
-            }
-
-            statusCell.appendChild(status);
-            row.appendChild(statusCell);
-
-            alarmTable.appendChild(row);
+        cells.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
         });
 
-    } catch (error) {
-        console.error("获取告警数据失败：", error);
+        // 告警状态
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
 
-        alarmTable.innerHTML = `
-            <tr>
-                <td colspan="6" class="error">
-                    告警数据加载失败，请检查后端服务
-                </td>
-            </tr>
-        `;
-    }
+        if (alarm.status === "ACTIVE") {
+            status.className = "status active";
+            status.textContent = "处理中";
+        } else {
+            status.className = "status recovered";
+            status.textContent = "已恢复";
+        }
+
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+
+        alarmTable.appendChild(row);
+    });
 }
 
 // 点击刷新按钮
-document.getElementById("refreshBtn").addEventListener(
-    "click",
-    loadAlarms
-);
+const refreshBtn = document.getElementById("refreshBtn");
+
+if (refreshBtn) {
+    refreshBtn.addEventListener("click", loadAlarms);
+}
 
 // 页面打开时加载数据
 loadAlarms();
 
-// 每5秒自动刷新一次
-setInterval(loadAlarms, 5000);
+console.log("HomeIoT：当前为静态演示模式，告警数据为模拟数据。");

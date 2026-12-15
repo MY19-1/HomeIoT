@@ -1,38 +1,21 @@
 
+// HomeIoT GitHub Pages 静态展示版
+// 当前页面仅用于界面展示，不提供真实用户登录功能。
+
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
-loginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    const account = document.getElementById("account").value.trim();
-    const password = document.getElementById("password").value;
+        if (loginMessage) {
+            loginMessage.textContent =
+                "当前为项目静态演示模式，暂不提供真实登录功能。";
 
-    try {
-        const response = await fetch("/user/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                account: account,
-                password: password
-            })
-        });
-
-        const result = await response.text();
-
-        if (!response.ok) {
-            throw new Error(result || "登录失败，请检查账号和密码");
+            loginMessage.style.color = "#e39a36";
         }
 
-        loginMessage.textContent = "登录成功，正在进入首页...";
-        loginMessage.style.color = "green";
-
-        window.location.href = "/";
-
-    } catch (error) {
-        loginMessage.textContent = error.message;
-        loginMessage.style.color = "red";
-    }
-});
+        console.log("HomeIoT：静态演示模式，不执行登录请求。");
+    });
+}

@@ -1,5 +1,8 @@
 
-const API_URL = "/device/history";
+/**
+ * HomeIoT GitHub Pages 静态展示版
+ * 历史数据均为模拟数据，不连接真实后端。
+ */
 
 // 当前页码，从 0 开始
 let currentPage = 0;
@@ -9,6 +12,10 @@ const pageSize = 10;
 
 // 保存当前查询结果
 let historyData = [];
+
+// 保存分页信息
+let totalPages = 0;
+let totalElements = 0;
 
 // 获取页面元素
 const elements = {
@@ -21,10 +28,61 @@ const elements = {
     nextPage: document.getElementById("nextPage")
 };
 
-// 保存分页信息
-let totalPages = 0;
-let totalElements = 0;
+// 模拟 ESP32 历史数据
+const demoHistoryData = [
+    { temp: 25.6, hum: 56, raw: 1860, lightDigital: 1, pir: 0 },
+    { temp: 25.8, hum: 55, raw: 1830, lightDigital: 1, pir: 0 },
+    { temp: 26.1, hum: 55, raw: 1750, lightDigital: 1, pir: 1 },
+    { temp: 26.3, hum: 54, raw: 1690, lightDigital: 1, pir: 1 },
+    { temp: 26.0, hum: 55, raw: 1720, lightDigital: 1, pir: 0 },
+    { temp: 25.9, hum: 56, raw: 1800, lightDigital: 1, pir: 0 },
+    { temp: 25.7, hum: 57, raw: 1920, lightDigital: 0, pir: 0 },
+    { temp: 25.5, hum: 57, raw: 2010, lightDigital: 0, pir: 1 },
+    { temp: 25.8, hum: 56, raw: 1950, lightDigital: 0, pir: 1 },
+    { temp: 26.0, hum: 55, raw: 1880, lightDigital: 1, pir: 0 },
 
+    { temp: 26.2, hum: 54, raw: 1810, lightDigital: 1, pir: 0 },
+    { temp: 26.4, hum: 53, raw: 1760, lightDigital: 1, pir: 1 },
+    { temp: 26.5, hum: 53, raw: 1700, lightDigital: 1, pir: 1 },
+    { temp: 26.3, hum: 54, raw: 1680, lightDigital: 1, pir: 0 },
+    { temp: 26.1, hum: 55, raw: 1740, lightDigital: 1, pir: 0 },
+    { temp: 25.9, hum: 56, raw: 1820, lightDigital: 1, pir: 0 },
+    { temp: 25.7, hum: 57, raw: 1900, lightDigital: 0, pir: 1 },
+    { temp: 25.6, hum: 58, raw: 1980, lightDigital: 0, pir: 1 },
+    { temp: 25.8, hum: 57, raw: 1930, lightDigital: 0, pir: 0 },
+    { temp: 26.0, hum: 56, raw: 1850, lightDigital: 1, pir: 0 },
+
+    { temp: 26.2, hum: 55, raw: 1790, lightDigital: 1, pir: 0 },
+    { temp: 26.4, hum: 54, raw: 1720, lightDigital: 1, pir: 1 },
+    { temp: 26.6, hum: 53, raw: 1650, lightDigital: 1, pir: 1 },
+    { temp: 26.5, hum: 53, raw: 1680, lightDigital: 1, pir: 0 },
+    { temp: 26.3, hum: 54, raw: 1750, lightDigital: 1, pir: 0 },
+    { temp: 26.1, hum: 55, raw: 1810, lightDigital: 1, pir: 0 },
+    { temp: 25.9, hum: 56, raw: 1890, lightDigital: 0, pir: 1 },
+    { temp: 25.8, hum: 57, raw: 1970, lightDigital: 0, pir: 1 },
+    { temp: 25.7, hum: 57, raw: 2000, lightDigital: 0, pir: 0 },
+    { temp: 25.6, hum: 58, raw: 2050, lightDigital: 0, pir: 0 }
+];
+
+// 生成带有时间和设备信息的模拟记录
+const demoBaseTime = new Date("2026-12-15T10:00:00");
+
+const allHistoryData = demoHistoryData.map((item, index) => {
+    const time = new Date(
+        demoBaseTime.getTime() - index * 2 * 60 * 1000
+    );
+
+    return {
+        device: "esp32-01",
+        seq: 1286 - index,
+        temp: item.temp,
+        hum: item.hum,
+        raw: item.raw,
+        lightDigital: item.lightDigital,
+        pir: item.pir,
+        createTime: time.toISOString()
+    };
+}).reverse();
 
 // 格式化时间
 function formatTime(time) {
@@ -38,70 +96,43 @@ function formatTime(time) {
         return String(time);
     }
 
-    return date.toLocaleString("zh-CN");
+    return date.toLocaleString("zh-CN", {
+        hour12: false
+    });
 }
 
+// 获取模拟历史数据
+function fetchHistoryData() {
+    if (!elements.tableBody) return;
 
-// 获取历史数据
-async function fetchHistoryData() {
-    elements.chartStatus.textContent = "正在加载...";
-    elements.tableBody.innerHTML = `
-        <tr>
-            <td colspan="8" class="empty-message">
-                正在加载历史数据...
-            </td>
-        </tr>
-    `;
+    // 计算总记录数和总页数
+    totalElements = allHistoryData.length;
+    totalPages = Math.ceil(totalElements / pageSize);
 
-    try {
-        // 请求当前页的历史记录
-        const response = await fetch(
-            `${API_URL}?page=${currentPage}&size=${pageSize}`
-        );
+    // 根据当前页获取数据
+    const start = currentPage * pageSize;
+    const end = start + pageSize;
 
-        if (!response.ok) {
-            throw new Error("HTTP 请求失败：" + response.status);
-        }
+    historyData = allHistoryData.slice(start, end);
 
-        const result = await response.json();
+    // 更新页面
+    renderTable();
+    drawChart();
+    updatePagination();
 
-        // 获取后端返回的数据
-        historyData = result.data || [];
-
-        totalPages = result.totalPages ?? 0;
-        totalElements = result.totalElements ?? 0;
-
-        // 更新页面
-        renderTable();
-        drawChart();
-        updatePagination();
-
+    if (elements.recordCount) {
         elements.recordCount.textContent =
             `共 ${totalElements} 条记录`;
+    }
 
-        elements.chartStatus.textContent =
-            historyData.length > 0 ? "数据加载成功" : "暂无数据";
-
-    } catch (error) {
-        console.error("获取历史数据失败：", error);
-
-        elements.chartStatus.textContent = "数据加载失败";
-
-        elements.tableBody.innerHTML = `
-            <tr>
-                <td colspan="8" class="empty-message">
-                    历史数据加载失败，请检查服务器连接
-                </td>
-            </tr>
-        `;
-
-        elements.recordCount.textContent = "加载失败";
+    if (elements.chartStatus) {
+        elements.chartStatus.textContent = "演示数据加载成功";
     }
 }
 
-
 // 将历史数据渲染到表格
 function renderTable() {
+    if (!elements.tableBody) return;
 
     if (historyData.length === 0) {
         elements.tableBody.innerHTML = `
@@ -121,22 +152,37 @@ function renderTable() {
             <td>${item.temp ?? "--"}</td>
             <td>${item.hum ?? "--"}</td>
             <td>${item.raw ?? "--"}</td>
-            <td>${item.lightDigital === 1 ? "有光" : item.lightDigital === 0 ? "无光" : "--"}</td>
-            <td>${item.pir === 1 ? "检测到人体" : item.pir === 0 ? "未检测到人体" : "--"}</td>
+            <td>
+                ${item.lightDigital === 1
+                    ? "有光"
+                    : item.lightDigital === 0
+                        ? "无光"
+                        : "--"}
+            </td>
+            <td>
+                ${item.pir === 1
+                    ? "检测到人体"
+                    : item.pir === 0
+                        ? "未检测到人体"
+                        : "--"}
+            </td>
             <td>${formatTime(item.createTime)}</td>
         </tr>
     `).join("");
 }
 
-
 // 绘制温湿度折线图
 function drawChart() {
-
     const canvas = elements.chart;
+
+    if (!canvas) return;
+
     const ctx = canvas.getContext("2d");
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
+
+    if (!width || !height) return;
 
     const ratio = window.devicePixelRatio || 1;
 
@@ -163,7 +209,7 @@ function drawChart() {
     const chartWidth = right - left;
     const chartHeight = bottom - top;
 
-    // 按采集时间升序排列，保证折线从早到晚
+    // 按采集时间升序排列
     const data = [...historyData].sort((a, b) => {
         return new Date(a.createTime) - new Date(b.createTime);
     });
@@ -243,7 +289,6 @@ function drawChart() {
 
     // 绘制折线
     function drawLine(values, range, color) {
-
         ctx.beginPath();
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.5;
@@ -308,45 +353,47 @@ function drawChart() {
     }
 }
 
-
 // 更新分页按钮
 function updatePagination() {
+    if (!elements.pageInfo) return;
 
     elements.pageInfo.textContent =
         `第 ${totalPages === 0 ? 0 : currentPage + 1} 页 / 共 ${totalPages} 页`;
 
-    elements.prevPage.disabled = currentPage <= 0;
+    if (elements.prevPage) {
+        elements.prevPage.disabled = currentPage <= 0;
+    }
 
-    elements.nextPage.disabled =
-        totalPages === 0 || currentPage >= totalPages - 1;
+    if (elements.nextPage) {
+        elements.nextPage.disabled =
+            totalPages === 0 || currentPage >= totalPages - 1;
+    }
 }
 
-
 // 上一页
-elements.prevPage.addEventListener("click", () => {
-
-    if (currentPage > 0) {
-        currentPage--;
-        fetchHistoryData();
-    }
-
-});
-
+if (elements.prevPage) {
+    elements.prevPage.addEventListener("click", () => {
+        if (currentPage > 0) {
+            currentPage--;
+            fetchHistoryData();
+        }
+    });
+}
 
 // 下一页
-elements.nextPage.addEventListener("click", () => {
-
-    if (currentPage < totalPages - 1) {
-        currentPage++;
-        fetchHistoryData();
-    }
-
-});
-
+if (elements.nextPage) {
+    elements.nextPage.addEventListener("click", () => {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            fetchHistoryData();
+        }
+    });
+}
 
 // 窗口大小改变时重新绘制图表
 window.addEventListener("resize", drawChart);
 
-
 // 页面打开时加载第一页
 fetchHistoryData();
+
+console.log("HomeIoT：历史记录页面已进入静态演示模式。");
